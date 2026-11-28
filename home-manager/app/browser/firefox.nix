@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs-unstable,
   lib,
   config,
   ...
@@ -9,13 +9,11 @@
 
   config = lib.mkIf config.app.browser.firefox.enable {
 
-    home.packages = with pkgs; [ firefoxpwa ];
-
     programs = {
       firefox = {
         enable = true;
-        package = pkgs.firefox;
-        nativeMessagingHosts = with pkgs; [ firefoxpwa ];
+        package = pkgs-unstable.firefox;
+        nativeMessagingHosts = with pkgs-unstable; [ firefoxpwa ];
       };
     };
   };

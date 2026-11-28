@@ -4,6 +4,28 @@
   pkgs,
   ...
 }:
+let
+  terminalExe =
+    if config.console.terminal.kitty.enable then
+      "${lib.getExe pkgs.kitty}"
+    else if config.console.terminal.foot.enable then
+      "${lib.getExe pkgs.foot}"
+    else if config.console.terminal.cosmic.enable then
+      "${lib.getExe pkgs.cosmic-term}"
+    else
+      throw "No terminal enabled in console.terminal";
+
+  browserExe =
+    if config.app.browser.brave.enable then
+      "${lib.getExe pkgs.brave}"
+    else if config.app.browser.firefox.enable then
+      "${lib.getExe pkgs.firefox}"
+    else if config.app.browser.chromium.enable then
+      "${lib.getExe pkgs.chromium}"
+    else
+      throw "No browser enabled in app.browser";
+
+in
 
 {
   options.system.desktop.cosmic.custom.keymaps.enable =
@@ -16,7 +38,7 @@
           {
             action = config._module.args.cosmicLib.cosmic.mkRON "enum" {
               value = [
-                "${lib.getExe pkgs.firefox}"
+                browserExe
               ];
               variant = "Spawn";
             };
@@ -26,7 +48,7 @@
           {
             action = config._module.args.cosmicLib.cosmic.mkRON "enum" {
               value = [
-                "${lib.getExe pkgs.cosmic-term}"
+                terminalExe
               ];
               variant = "Spawn";
             };

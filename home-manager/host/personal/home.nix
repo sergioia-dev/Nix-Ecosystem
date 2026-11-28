@@ -36,13 +36,13 @@
   console = {
     terminal = {
       kitty.enable = false;
-      foot.enable = false;
-      cosmic.enable = true;
+      foot.enable = true;
+      cosmic.enable = false;
     };
 
     multiplexer = {
-      herdr.enable = false;
-      tmux.enable = true;
+      herdr.enable = true;
+      tmux.enable = false;
     };
 
     shell = {
@@ -83,7 +83,7 @@
     messaging = {
       telegram.enable = false;
       discord.enable = false;
-      element.enable = true;
+      element.enable = false;
       signal.enable = false;
       karere = {
         enable = false;
@@ -93,7 +93,7 @@
 
     other = {
       localsend.enable = true;
-      overleaf.enable = true;
+      overleaf.enable = false;
       secrets.enable = true;
       ferdium.enable = false;
       denaro.enable = false;

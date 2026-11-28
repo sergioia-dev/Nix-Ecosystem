@@ -9,6 +9,9 @@
 let
   cosmic-ext-camera =
     inputs.derivations.packages.${pkgs.stdenv.hostPlatform.system}.cosmic-ext-camera;
+
+  cosmic-applet-stay-awake =
+    inputs.derivations.packages.${pkgs.stdenv.hostPlatform.system}.cosmic-applet-stay-awake;
 in
 {
   options.system.desktop.cosmic.services.configuration.enable =
@@ -18,13 +21,14 @@ in
 
     environment.systemPackages = [
       pkgs.cosmic-ext-calculator
-      pkgs-unstable.cosmic-viewer
       pkgs.wl-clipboard
       pkgs.cosmic-ext-applet-external-monitor-brightness
       pkgs.cosmic-ext-applet-caffeine
       pkgs.kooha
-      cosmic-ext-camera
       pkgs-unstable.cosmic-player
+      pkgs-unstable.cosmic-viewer
+      cosmic-ext-camera
+      cosmic-applet-stay-awake
     ];
     # 1. Enable I2C hardware support
     hardware.i2c.enable = true;
