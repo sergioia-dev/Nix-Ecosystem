@@ -13,6 +13,10 @@
 
   development = {
     IDE = {
+      ADE = {
+        herdr-desktop.enable = false;
+      };
+
       jetbrains = {
         intellij.enable = false;
         android-studio.enable = false;
@@ -37,7 +41,7 @@
     terminal = {
       kitty.enable = false;
       foot.enable = true;
-      cosmic.enable = false;
+      cosmic.enable = true;
     };
 
     multiplexer = {

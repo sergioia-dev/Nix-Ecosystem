@@ -7,8 +7,7 @@
   ...
 }:
 let
-  cosmic-ext-camera =
-    inputs.derivations.packages.${pkgs.stdenv.hostPlatform.system}.cosmic-ext-camera;
+  cosmic-ext-orbit = inputs.derivations.packages.${pkgs.stdenv.hostPlatform.system}.cosmic-ext-orbit;
 
   cosmic-applet-stay-awake =
     inputs.derivations.packages.${pkgs.stdenv.hostPlatform.system}.cosmic-applet-stay-awake;
@@ -25,9 +24,9 @@ in
       pkgs.cosmic-ext-applet-external-monitor-brightness
       pkgs.cosmic-ext-applet-caffeine
       pkgs.kooha
-      pkgs-unstable.cosmic-player
-      pkgs-unstable.cosmic-viewer
-      cosmic-ext-camera
+      pkgs.cosmic-player
+      pkgs.cosmic-viewer
+      cosmic-ext-orbit
       cosmic-applet-stay-awake
     ];
     # 1. Enable I2C hardware support

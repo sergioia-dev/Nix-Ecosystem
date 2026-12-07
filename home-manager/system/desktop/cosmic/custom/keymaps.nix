@@ -2,12 +2,15 @@
   config,
   lib,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 let
   terminalExe =
     if config.console.terminal.kitty.enable then
       "${lib.getExe pkgs.kitty}"
+    else if config.development.IDE.ADE.herdr-desktop.enable then
+      "${lib.getExe pkgs-unstable.herdr-desktop}"
     else if config.console.terminal.foot.enable then
       "${lib.getExe pkgs.foot}"
     else if config.console.terminal.cosmic.enable then

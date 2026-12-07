@@ -13,11 +13,12 @@
 
   console = {
     terminal = {
-      cosmic.enable = true;
+      foot.enable = true;
     };
 
     multiplexer = {
-      tmux.enable = true;
+      tmux.enable = false;
+      herdr.enable = true;
     };
 
     shell = {
