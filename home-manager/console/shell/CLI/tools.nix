@@ -28,8 +28,8 @@ in
       taskwarrior3
       direnv
       nix-direnv
-      daily-dev-tui
-      normadocs
+      # daily-dev-tui
+      # normadocs
     ];
 
     home.shellAliases = {
