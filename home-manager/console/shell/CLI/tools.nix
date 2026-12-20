@@ -2,13 +2,8 @@
   pkgs,
   lib,
   config,
-  inputs,
   ...
 }:
-let
-  daily-dev-tui = inputs.derivations.packages.${pkgs.stdenv.hostPlatform.system}.daily-dev-tui;
-  normadocs = inputs.derivations.packages.${pkgs.stdenv.hostPlatform.system}.normadocs;
-in
 {
   options.console.shell.tools.enable = lib.mkEnableOption "Enable CLI-Tools terminal";
 
@@ -28,8 +23,6 @@ in
       taskwarrior3
       direnv
       nix-direnv
-      # daily-dev-tui
-      # normadocs
     ];
 
     home.shellAliases = {

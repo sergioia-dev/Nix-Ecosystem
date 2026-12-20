@@ -34,7 +34,7 @@
 
   tool = {
     tailscale = {
-      enable = false;
+      enable = true;
       mode = "client"; # run  sudo tailscape up
     };
     docker.enable = false; # Docker container runtime

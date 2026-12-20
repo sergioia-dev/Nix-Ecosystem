@@ -20,8 +20,12 @@
   config = lib.mkIf config.tool.tailscale.enable {
     services.tailscale = {
       enable = true;
+      # Tailscale SSH: lets tailnet devices (e.g. the Herdr phone app) SSH in
+      # using tailnet identity instead of managing authorized_keys.
+      extraSetFlags = [ "--ssh" ];
     } // lib.optionalAttrs (config.tool.tailscale.mode == "server") {
       useRoutingFeatures = "server";
     };
+    networking.firewall.trustedInterfaces = [ "tailscale0" ];
   };
 }

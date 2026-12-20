@@ -10,7 +10,7 @@
       enable = true;
       ports = [ 2222 ];
       settings = {
-        PasswordAuthentication = false;
+        PasswordAuthentication = true;
         KbdInteractiveAuthentication = false;
         PermitRootLogin = "no";
         AllowUsers = [ "sia" ];
