@@ -111,11 +111,18 @@
           extraSpecialArgs = { inherit inputs pkgs-unstable; };
         };
 
+        server = home-manager.lib.homeManagerConfiguration {
+          pkgs = pkgs;
+          modules = [
+            ./home-manager/host/server/home.nix
+          ];
+          extraSpecialArgs = { inherit inputs pkgs-unstable; };
+        };
+
         work = home-manager.lib.homeManagerConfiguration {
           pkgs = pkgs;
           modules = [
             ./home-manager/host/work/home.nix
-            cosmic-manager.homeManagerModules.cosmic-manager
           ];
           extraSpecialArgs = { inherit inputs pkgs-unstable; };
         };
