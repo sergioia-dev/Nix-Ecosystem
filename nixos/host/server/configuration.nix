@@ -2,7 +2,7 @@
 {
   imports = [
     ../../common/base.nix
-    ../../common/hardware/personal-laptop.nix
+    ../../common/hardware/server.nix
   ];
 
   system = {
