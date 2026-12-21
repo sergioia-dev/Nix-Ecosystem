@@ -17,6 +17,11 @@
     substituters = [ "https://aseipp-nix-cache.global.ssl.fastly.net" ];
   };
 
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+  };
+
   fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
 
   services.flatpak.enable = false;
