@@ -4,6 +4,8 @@
     ../../common/hardware/M170s.nix
   ];
 
+  nix.settings.trusted-users = [ "sia" ];
+
   remote = {
     tailscale = {
       enable = true;
