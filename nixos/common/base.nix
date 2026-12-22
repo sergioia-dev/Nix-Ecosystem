@@ -109,7 +109,10 @@
       "video"
       "kvm"
     ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINV0GH/6RpxC2lbsSkKajhFAL6IuDEdY4IX5z7+Im/VO sia@laptop"
+    ];
   };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

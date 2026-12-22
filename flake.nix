@@ -58,6 +58,7 @@
       nixpkgs-unstable,
       home-manager,
       cosmic-manager,
+      deploy-rs,
       ...
     }@inputs:
     let
@@ -77,14 +78,23 @@
           ];
         };
 
-        server = lib.nixosSystem {
+        M170s = lib.nixosSystem {
           inherit system;
           specialArgs = { inherit inputs pkgs-unstable; };
           modules = [
-            ./nixos/host/server/configuration.nix
+            ./nixos/host/M170s/configuration.nix
           ];
         };
 
+      };
+
+      deploy.nodes.M170s = {
+        hostname = "192.168.40.6";
+        profiles.system = {
+          user = "root";
+          sshUser = "sia";
+          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.M170s;
+        };
       };
 
       homeConfigurations = {
@@ -96,22 +106,7 @@
           ];
           extraSpecialArgs = { inherit inputs pkgs-unstable; };
         };
-
-        server = home-manager.lib.homeManagerConfiguration {
-          pkgs = pkgs;
-          modules = [
-            ./home-manager/host/server/home.nix
-          ];
-          extraSpecialArgs = { inherit inputs pkgs-unstable; };
-        };
-
-        work = home-manager.lib.homeManagerConfiguration {
-          pkgs = pkgs;
-          modules = [
-            ./home-manager/host/work/home.nix
-          ];
-          extraSpecialArgs = { inherit inputs pkgs-unstable; };
-        };
       };
     };
+
 }

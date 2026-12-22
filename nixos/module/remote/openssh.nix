@@ -4,8 +4,8 @@
   ...
 }:
 {
-  options.connector.openssh.enable = lib.mkEnableOption "Enables Open SSH";
-  config = lib.mkIf config.connector.openssh.enable {
+  options.remote.openssh.enable = lib.mkEnableOption "Enables Open SSH";
+  config = lib.mkIf config.remote.openssh.enable {
     services.openssh = {
       enable = true;
       ports = [ 22 ];

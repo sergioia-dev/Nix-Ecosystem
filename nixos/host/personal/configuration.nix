@@ -29,7 +29,7 @@
     sqlite.enable = false; # SQLite package (no service)
   };
 
-  connector = {
+  remote = {
     tailscale = {
       enable = true;
       mode = "client"; # run  sudo tailscape up

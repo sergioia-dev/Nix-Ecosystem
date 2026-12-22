@@ -4,7 +4,7 @@
   ...
 }:
 {
-  options.connector.tailscale = {
+  options.remote.tailscale = {
     enable = lib.mkEnableOption "Tailscale";
     mode = lib.mkOption {
       type = lib.types.enum [
@@ -20,14 +20,11 @@
       '';
     };
   };
-  config = lib.mkIf config.connector.tailscale.enable {
+  config = lib.mkIf config.remote.tailscale.enable {
     services.tailscale = {
       enable = true;
-      # Tailscale SSH: lets tailnet devices (e.g. the Herdr phone app) SSH in
-      # using tailnet identity instead of managing authorized_keys.
-      extraSetFlags = [ "--ssh" ];
     }
-    // lib.optionalAttrs (config.connector.tailscale.mode == "server") {
+    // lib.optionalAttrs (config.remote.tailscale.mode == "server") {
       useRoutingFeatures = "server";
     };
     networking.firewall.trustedInterfaces = [ "tailscale0" ];
