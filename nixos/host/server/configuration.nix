@@ -13,9 +13,6 @@
       niri.enable = false; # Niri Desktop Environment
     };
 
-    specialization = {
-      server.enable = false;
-    };
     shell = {
       zsh.enable = false; # Zsh shell and configuration
     };
