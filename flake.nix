@@ -17,6 +17,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    deploy-rs = {
+      url = "github:serokell/deploy-rs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     cosmic-manager = {
       url = "github:HeitorAugustoLN/cosmic-manager";
       inputs = {
@@ -59,26 +64,7 @@
       lib = nixpkgs.lib;
       system = "x86_64-linux";
       pkgs-unstable = nixpkgs-unstable.legacyPackages.${system};
-      pkgs = nixpkgs.legacyPackages.${system}.extend (
-        final: prev: {
-          # 1.5.18 uses PyInt_FromLong (removed in Python 3.13); fixed in 1.5.19
-          python3 = prev.python3.override {
-            packageOverrides = _: p: {
-              pykcs11 = p.pykcs11.overrideAttrs (old: {
-                version = "1.5.21";
-                src = old.src.override {
-                  inherit (old) pname;
-                  version = "1.5.21";
-                  hash = "sha256-WBpS7dKdMzpCC1tCLdoLiKFMXsf6iYtY62lpRFo+RVQ=";
-                };
-              });
-            };
-          };
-          gnome-secrets = prev.gnome-secrets.override {
-            python3Packages = final.python3.pkgs;
-          };
-        }
-      );
+      pkgs = nixpkgs.legacyPackages.${system};
     in
     {
       nixosConfigurations = {

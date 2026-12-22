@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs-unstable,
   lib,
   config,
   ...
@@ -15,7 +15,7 @@ in
   # ----- Configuration -----
   config = lib.mkIf cfg.enable {
     # Install the package
-    home.packages = [ pkgs.gnome-secrets ];
+    home.packages = [ pkgs-unstable.gnome-secrets ];
 
   };
 }

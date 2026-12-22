@@ -531,6 +531,5 @@ Some modules include additional configuration files:
 - **TMUX config**: `console/shell/CLI/tmux.conf`
 - **Posting config**: `development/settings/configurations/posting-config.yaml`
 - **IDEA settings**: `development/settings/configurations/idea-settings.zip`
-- **Git prompt**: `console/utils/.git-prompt.sh`
 
 Each module can be used independently by importing it directly or through the bundle system.

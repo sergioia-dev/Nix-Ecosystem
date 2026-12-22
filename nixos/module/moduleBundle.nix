@@ -1,9 +1,9 @@
 { ... }:
 {
   imports = [
-    ../module/system/systemBundle.nix
-    ../module/database/databaseBundle.nix
-    ../module/tool/toolBundle.nix
-    ../module/tool/tailscale.nix
+    ./system/systemBundle.nix
+    ./database/databaseBundle.nix
+    ./tool/toolBundle.nix
+    ./connector/connectorBundle.nix
   ];
 }

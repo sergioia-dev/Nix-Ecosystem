@@ -29,14 +29,17 @@
     sqlite.enable = false; # SQLite package (no service)
   };
 
-  tool = {
+  connector = {
     tailscale = {
       enable = true;
       mode = "client"; # run  sudo tailscape up
     };
+    openssh.enable = true; # OpenSSH server (port 22, firewall opened)
+  };
+
+  tool = {
     docker.enable = false; # Docker container runtime
     nginx.enable = false; # Nginx web server
-    openssh.enable = true; # OpenSSH server (port 22, firewall opened)
     overleaf.enable = false; # Overleaf collaborative LaTeX editor
     podman.enable = false; # Podman (with Docker compatibility)
     steam.enable = false; # Steam gaming platform
